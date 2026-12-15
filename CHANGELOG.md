@@ -1,5 +1,12 @@
 # Changelog — SPKM Syafie Legacy
 
+## [15 Disember 2026] — Tema 3D Clay dan loading eSemak (PWA LIVE)
+
+- Tema krim, navy dan teal 3D Clay dilaksanakan pada 10 panel PWA, dengan transisi halaman, popup di tengah, status loading dashboard dan animasi angka.
+- Hasil Carian eSemak kini memaparkan kad loading dengan spinner. Had masa 20 saat memaparkan mesej cuba semula jika respons lambat, dan respons dari carian terdahulu tidak menimpa carian terkini.
+- PWA diterbitkan sebagai `v1.0.5` dengan cache `spkm-v17`, commit Pages `e7f0971804703e957dad0691b6173f98762be5f3`.
+- Reka bentuk portal GAS tersedia dalam repo sumber. Deployment GAS kekal pada versi 196 kerana editor mengandungi perubahan `Code.gs` di luar rollout UI.
+
 ## [3 November 2026] â€” Native eBayar: selected historical month preserved in PWA LIVE
 
 ### Fixed
