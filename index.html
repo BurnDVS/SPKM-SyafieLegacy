@@ -2562,6 +2562,33 @@
     }
     #loginModalSheet, #spkmToast { transition: none; }
   }
+
+  .esemak-search-loading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 24px auto;
+    padding: 14px 20px;
+    border-radius: 16px;
+    background: var(--clay-surface);
+    box-shadow: var(--clay-soft-shadow);
+    color: var(--green);
+    overflow-wrap: anywhere;
+  }
+  .esemak-search-loading::before {
+    content: "";
+    flex: 0 0 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 3px solid #d5e8e5;
+    border-top-color: #087e76;
+    animation: clay-loading-spin .7s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .esemak-search-loading::before { animation: none; }
+  }
 </style>
 </head>
 <body>
@@ -4131,7 +4158,7 @@
 </main>
 
 <footer>
-  <p>© 2026 Sistem Pengurusan Kelas Mengaji · <span id="appVersionTag" style="opacity:.6;font-size:11px;">v1.0.3</span></p>
+  <p>© 2026 Sistem Pengurusan Kelas Mengaji · <span id="appVersionTag" style="opacity:.6;font-size:11px;">v1.0.4</span></p>
 </footer>
 
 <!-- ============================================================ -->
@@ -4139,7 +4166,7 @@
 <!-- ============================================================ -->
 <script>
   const _isGAS  = window.location.hostname.endsWith('google.com');
-  const APP_VERSION = "1.0.3";
+  const APP_VERSION = "1.0.4";
   let nativeEbayarSelectedStudents = [];
   let nativeEbayarSelectedFile = null;
   let nativeEbayarSearchTimer = null;
@@ -6636,7 +6663,7 @@
     }
 
     resultEl.innerHTML =
-      '<p style="text-align:center; color:var(--text-muted); padding:20px;">&#x1F50D; Mencari rekod untuk <strong>' + escHtml(keyword) + '</strong>...</p>';
+      '<div class="esemak-search-loading" role="status"><span>Mencari rekod untuk <strong>' + escHtml(keyword) + '</strong>…</span></div>';
 
     try {
       var data = await callGASPromise('getYuranParent', { keyword: keyword });
