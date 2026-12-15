@@ -2420,6 +2420,142 @@
     .notif-list { max-height: none; flex: 1; overflow-y: auto; }
   }
 
+
+  /* 3D Clay theme shared by the PWA and Apps Script portal. */
+  :root {
+    --cream: #f3f0e7;
+    --green: #174068;
+    --green-mid: #24598a;
+    --green-light: #e6f0f8;
+    --text-muted: #596675;
+    --border: #d9d7cc;
+    --radius: 20px;
+    --clay-surface: #fffdf7;
+    --clay-shadow: 0 5px 0 #ded8c9, 0 11px 20px rgba(55, 49, 39, .13),
+      inset 0 1px 1px rgba(255, 255, 255, .95);
+    --clay-soft-shadow: 0 3px 0 #dfdace, 0 6px 13px rgba(55, 49, 39, .11);
+    --clay-blue-shadow: 0 4px 0 #112b51, 0 8px 13px rgba(24, 58, 96, .2),
+      inset 0 2px 2px rgba(255, 255, 255, .24);
+    --clay-teal-shadow: 0 4px 0 #005751, 0 8px 13px rgba(24, 58, 96, .15),
+      inset 0 2px 2px rgba(255, 255, 255, .24);
+  }
+
+  body {
+    background: radial-gradient(ellipse at top right, #e5eef8, transparent 40rem),
+      linear-gradient(155deg, #f7eddd, var(--cream) 36rem);
+  }
+
+  .site-header {
+    background: linear-gradient(130deg, #112b51, #24598a);
+    box-shadow: 0 5px 14px rgba(17, 43, 81, .2);
+  }
+
+  .nav-bar {
+    background: #f9f5ea;
+    box-shadow: 0 4px 12px rgba(55, 49, 39, .12);
+  }
+
+  .nav-tab, .tab-btn, .mob-bnav-item {
+    border-radius: 14px;
+  }
+
+  .nav-tab.active, .tab-btn.active, .mob-bnav-item.active {
+    background: linear-gradient(155deg, #2a5d90, #174068);
+    color: #fff;
+    box-shadow: var(--clay-blue-shadow);
+  }
+
+  .mob-bnav-item.active .mob-bnav-label {
+    color: #fff;
+  }
+
+  .landing-hero {
+    border-radius: 24px;
+    box-shadow: var(--clay-shadow);
+  }
+
+  .card, .native-ebayar, .ebayar-card, .ebayar-v2-maintenance-card,
+  .esemak-result-card, .ustaz-card, .header-dropdown, .notif-panel,
+  .idle-modal-box, .wa-modal-box, .ebayar-v2-sync-modal-box {
+    background-color: var(--clay-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--clay-shadow);
+  }
+
+  .dash-stat-card, .yuran-stat-card, #guestMenu [onclick], #guruMenu [onclick] {
+    border-radius: 17px;
+    box-shadow: var(--clay-soft-shadow);
+  }
+
+  .card-header, .native-ebayar-head {
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .card-icon {
+    border-radius: 14px;
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, .42),
+      0 3px 5px rgba(24, 58, 96, .15);
+  }
+
+  .btn-primary, .btn-gold, .btn-ghost, .header-login-btn,
+  .wa-btn-batal, .wa-btn-ya, .idle-modal-btn, .ebayar-btn {
+    border-radius: 14px;
+  }
+
+  .btn-primary:not(:disabled), .wa-btn-ya {
+    background: linear-gradient(155deg, #087e76, #00645e);
+    color: #fff;
+    box-shadow: var(--clay-teal-shadow);
+  }
+
+  .btn-gold:not(:disabled) {
+    background: linear-gradient(155deg, #ffdf74, #f2ba45);
+    color: #302618;
+    box-shadow: 0 4px 0 #bc8c36, 0 8px 13px rgba(75, 56, 22, .16),
+      inset 0 2px 2px rgba(255, 255, 255, .45);
+  }
+
+  .btn-primary:not(:disabled):active, .btn-gold:not(:disabled):active,
+  .wa-btn-ya:not(:disabled):active {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, .2);
+  }
+
+  .form-control, .form-group input:not([type="checkbox"]):not([type="radio"]),
+  .form-group select, .form-group textarea, .hdr-input,
+  .native-ebayar-field input, .native-ebayar-field select {
+    border-radius: 12px;
+    box-shadow: inset 0 2px 5px rgba(55, 49, 39, .07);
+  }
+
+  :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #087e76;
+    outline-offset: 2px;
+  }
+
+  .data-table th {
+    background-color: #e9f1f8;
+    color: #174068;
+  }
+
+  .data-table td {
+    border-bottom-color: #ebe6da;
+  }
+
+  .data-table tbody tr:hover {
+    background-color: #f6f2e8;
+  }
+
+  @media (max-width: 1024px) {
+    .card, .native-ebayar, .esemak-result-card {
+      box-shadow: var(--clay-soft-shadow);
+    }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .card, .native-ebayar, .esemak-result-card { box-shadow: none; }
+  }
 </style>
 </head>
 <body>
