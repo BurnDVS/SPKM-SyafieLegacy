@@ -4158,7 +4158,7 @@
 </main>
 
 <footer>
-  <p>© 2026 Sistem Pengurusan Kelas Mengaji · <span id="appVersionTag" style="opacity:.6;font-size:11px;">v1.0.4</span></p>
+  <p>© 2026 Sistem Pengurusan Kelas Mengaji · <span id="appVersionTag" style="opacity:.6;font-size:11px;">v1.0.5</span></p>
 </footer>
 
 <!-- ============================================================ -->
@@ -4166,7 +4166,7 @@
 <!-- ============================================================ -->
 <script>
   const _isGAS  = window.location.hostname.endsWith('google.com');
-  const APP_VERSION = "1.0.4";
+  const APP_VERSION = "1.0.5";
   let nativeEbayarSelectedStudents = [];
   let nativeEbayarSelectedFile = null;
   let nativeEbayarSearchTimer = null;
@@ -6650,7 +6650,10 @@
     }
   }
 
+  let esemakSearchAttempt = 0;
+
   async function semakYuran() {
+    const attempt = ++esemakSearchAttempt;
     var keyword    = (document.getElementById('esemakKeyword').value || '').trim().toUpperCase();
     var resultArea = document.getElementById('esemakResultArea');
     var resultEl   = document.getElementById('esemakResultContainer');
@@ -6665,8 +6668,18 @@
     resultEl.innerHTML =
       '<div class="esemak-search-loading" role="status"><span>Mencari rekod untuk <strong>' + escHtml(keyword) + '</strong>…</span></div>';
 
+    let timeout;
     try {
-      var data = await callGASPromise('getYuranParent', { keyword: keyword });
+      const deadline = new Promise(function(resolve, reject) {
+        timeout = setTimeout(function() {
+          reject(new Error('esemak-timeout'));
+        }, 20000);
+      });
+      const data = await Promise.race([
+        callGASPromise('getYuranParent', { keyword: keyword }),
+        deadline
+      ]);
+      if (attempt !== esemakSearchAttempt) return;
       if (!data.success) {
         resultEl.innerHTML =
           '<p style="text-align:center; color:var(--error); padding:20px;">Ralat: ' + escHtml(data.message || 'Tidak dapat memuatkan data.') + '</p>';
@@ -6674,8 +6687,14 @@
       }
       renderEsemakResult(data.found, keyword);
     } catch (err) {
+      if (attempt !== esemakSearchAttempt) return;
+      const message = err && err.message === 'esemak-timeout'
+        ? 'Carian mengambil masa terlalu lama. Sila tekan Semak untuk cuba semula.'
+        : 'Ralat sambungan. Sila cuba semula.';
       resultEl.innerHTML =
-        '<p style="text-align:center; color:var(--error); padding:20px;">Ralat sambungan. Sila cuba semula.</p>';
+        '<p role="status" style="text-align:center; color:var(--error); padding:20px;">' + escHtml(message) + '</p>';
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
