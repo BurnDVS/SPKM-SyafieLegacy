@@ -1,5 +1,13 @@
 # SPKM — Current Development Status
 
+## Checkpoint 15 Disember 2026 — 3D Clay PWA v1.0.5 LIVE
+
+- PWA `shafielegacy/SPKM` diterbitkan pada commit `e7f0971804703e957dad0691b6173f98762be5f3`, versi `v1.0.5`, cache `spkm-v17`. Kod portal GAS dan salinan PWA dalam repo sumber direkodkan pada commit `7c28c85949dfed74c580258201d9be06f271adb8`.
+- Tema 3D Clay meliputi 10 panel PWA. Kemas kini termasuk transisi panel, popup login dan notifikasi di tengah skrin, indikator loading dashboard, serta animasi kiraan murid dan kutipan yuran. Animasi menghormati tetapan Reduce Motion.
+- eSemak memaparkan kad loading dan spinner dalam Hasil Carian. Selepas 20 saat tanpa respons, UI memaparkan mesej untuk cuba semula. Respons lapuk diabaikan apabila carian lebih baharu dimulakan.
+- Chrome lokal mengesahkan versi `v1.0.5` pada Pages. Loader eSemak disahkan pada paparan live dan pemilik mengesahkan UI dan animasi. Login Guru/Admin, penghantaran bayaran dan penjanaan resit tidak diuji dalam rollout ini.
+- Portal Apps Script kekal pada deployment live versi 196. Fail `portal.html` telah dikemas kini dalam repo sumber. Project History menunjukkan `Code.gs` editor berbeza daripada versi live, jadi tiada versi GAS baharu diterbitkan dalam sesi ini.
+
 ## Checkpoint â€” 3 November 2026: Native eBayar preserves selected payment month (LIVE)
 
 - **Issue:** When parents selected a prior payment month (for example October 2026) and searched/selected a child, the `Bayaran Untuk` dropdown could jump back to the current month (November 2026). The 30-second eBayar stats auto-refresh calls `initEbayar()`, which rebuilt the Native eBayar month options and reselected `serverMonthKey`.
